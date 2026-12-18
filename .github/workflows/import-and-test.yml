@@ -1,0 +1,77 @@
+name: Takaful source import and Laravel tests
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.import.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import verified repository source once
+        id: import
+        run: |
+          set -euo pipefail
+          if [ ! -f composer.json ]; then
+            echo 'f2f96171fd3ead80c590e816ae0f243425cc37729afac7fa9ce20ff94098fe72  Takaful_v0.4.0_Source.zip' | sha256sum -c -
+            unzip -q Takaful_v0.4.0_Source.zip -d "$RUNNER_TEMP/takaful-import"
+            rsync -a --exclude='.github/' "$RUNNER_TEMP/takaful-import/Takaful_v0.4.0/" "$GITHUB_WORKSPACE/"
+            chmod +x docker/start.sh artisan
+            git add -A
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git diff --cached --stat
+            git commit -m 'Import Takaful v0.4.0 Laravel application'
+            git push origin HEAD:main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  test:
+    needs: import
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: takaful
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: takaful_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U takaful -d takaful_test"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      APP_ENV: testing
+      APP_DEBUG: 'false'
+      APP_URL: http://localhost
+      DB_HOST: 127.0.0.1
+      DB_PORT: '5432'
+      DB_DATABASE: takaful_test
+      DB_USERNAME: takaful
+      DB_PASSWORD: ci-only-password
+      DB_SEARCH_PATH: takaful,public
+      SESSION_SECURE_COOKIE: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.import.outputs.sha }}
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, mbstring, dom, xml, zip
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist
+      - run: find app bootstrap config routes database/migrations tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: |
+          cp .env.example .env
+          php artisan key:generate --force
+          PGPASSWORD="$DB_PASSWORD" psql -h "$DB_HOST" -U "$DB_USERNAME" "$DB_DATABASE" -v ON_ERROR_STOP=1 -f docker/init.sql
+          php artisan migrate --force
+          php artisan route:list
+          php artisan view:cache
+          vendor/bin/phpunit
