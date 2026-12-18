@@ -93,3 +93,11 @@ input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{b
 .login-form .panel{border-top:4px solid #cda86a}
 @media(max-width:760px){.side:before{height:100px}.hero{padding:21px}.pagehead{padding-bottom:12px}.stat .n{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.panel,.stat,.nav a,.btn,button{transition:none!important}}
+
+/* Navigation accessibility and final executive finishing */
+.skip-link{position:fixed;top:-90px;right:20px;z-index:999;background:#fff;color:#103c49;border:2px solid #caa465;padding:10px 16px;border-radius:10px;font-weight:800;box-shadow:0 8px 25px #123c492e}
+.skip-link:focus{top:12px}
+#main-content:focus{outline:none}
+.side-security-note{font-size:10px;line-height:1.8;margin-top:14px;padding:10px 12px;border:1px solid #d6b47555;border-radius:10px;color:#f0d59d;background:#ffffff09}
+.nav a[aria-current=page]{box-shadow:inset 0 0 0 1px #d6b47566}
+@media print{.side,.top,.demo-role-panel,.demo-banner,.skip-link,.actions{display:none!important}.shell{display:block}.main{padding:0}.panel,.stat{box-shadow:none;break-inside:avoid}body{background:#fff}}
