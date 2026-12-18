@@ -1,6 +1,7 @@
 <?php
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\{AuthController,RegistryController,CoordinationController,TargetingController,ReportController,DuplicateController,FieldController,CoverageController};
+Route::get('/demo',function(){abort_unless(config('app.demo_enabled'),404);return view('demo');})->name('demo');
 Route::middleware('guest')->group(function(){
  Route::get('/login',[AuthController::class,'show'])->name('login');
  Route::post('/login',[AuthController::class,'login'])->name('login.submit');
