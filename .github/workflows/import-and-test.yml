@@ -1,38 +1,12 @@
-name: Takaful source import and Laravel tests
+name: Laravel and PostgreSQL checks
 on:
   push:
-    branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  import:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    outputs:
-      sha: ${{ steps.import.outputs.sha }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Import verified repository source once
-        id: import
-        run: |
-          set -euo pipefail
-          if [ ! -f composer.json ]; then
-            echo 'f2f96171fd3ead80c590e816ae0f243425cc37729afac7fa9ce20ff94098fe72  Takaful_v0.4.0_Source.zip' | sha256sum -c -
-            unzip -q Takaful_v0.4.0_Source.zip -d "$RUNNER_TEMP/takaful-import"
-            rsync -a --exclude='.github/' "$RUNNER_TEMP/takaful-import/Takaful_v0.4.0/" "$GITHUB_WORKSPACE/"
-            chmod +x docker/start.sh artisan
-            git add -A
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git diff --cached --stat
-            git commit -m 'Import Takaful v0.4.0 Laravel application'
-            git push origin HEAD:main
-          fi
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   test:
-    needs: import
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -58,8 +32,6 @@ jobs:
       SESSION_SECURE_COOKIE: 'false'
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.import.outputs.sha }}
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
