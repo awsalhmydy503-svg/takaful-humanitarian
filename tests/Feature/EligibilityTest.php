@@ -19,7 +19,7 @@ class EligibilityTest extends TestCase {
   $h=DB::table('households')->insertGetId(['code'=>'TEST-'.Str::random(8),'head_name'=>'Synthetic household','origin_governorate'=>'Test','origin_district'=>'Test A','current_governorate'=>'Test','current_district'=>'Test B','shelter'=>'camp','displacement_status'=>'displaced','income_band'=>'none','verification_status'=>'verified','created_by'=>$admin->id,'verified_by'=>$admin->id,'verified_at'=>now()]);
   $person=DB::table('persons')->insertGetId(['household_id'=>$h,'code'=>'TEST-P-'.Str::random(8),'full_name'=>'Synthetic person','sex'=>'unknown','relation'=>'head']);
   $day=Eligibility::today();
-  DB::table('needs')->insert([['household_id'=>$h,'sector_id'=>$food,'priority'=>3,'assessed_on'=>$day->toDateString(),'assessed_by'=>$admin->id],['household_id'=>$h,'person_id'=>$person,'sector_id'=>$health,'priority'=>4,'assessed_on'=>$day->toDateString(),'assessed_by'=>$admin->id]]);
+  DB::table('needs')->insert([['household_id'=>$h,'person_id'=>null,'sector_id'=>$food,'priority'=>3,'assessed_on'=>$day->toDateString(),'assessed_by'=>$admin->id],['household_id'=>$h,'person_id'=>$person,'sector_id'=>$health,'priority'=>4,'assessed_on'=>$day->toDateString(),'assessed_by'=>$admin->id]]);
   $org1=DB::table('organizations')->insertGetId(['name'=>'Synthetic '.Str::random(8),'kind'=>'ngo']);
   $org2=DB::table('organizations')->insertGetId(['name'=>'Synthetic '.Str::random(8),'kind'=>'association']);
   DB::table('organization_sectors')->insert([['organization_id'=>$org1,'sector_id'=>$food],['organization_id'=>$org2,'sector_id'=>$food],['organization_id'=>$org2,'sector_id'=>$health]]);
