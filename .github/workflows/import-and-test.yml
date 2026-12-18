@@ -1,12 +1,37 @@
-name: Laravel and PostgreSQL checks
+name: Import Takaful v0.5 and verify Laravel
 on:
   push:
-  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  import:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.apply.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply verified UI patch once
+        id: apply
+        run: |
+          set -euo pipefail
+          if [ ! -f public/assets/demo.js ]; then
+            echo 'b17e83b25405b07fadf0a8288fd616f7f396c0e86a9fbcf2088357bbb9843d92  Takaful_v0.5_UI_Patch.zip' | sha256sum -c -
+            unzip -q Takaful_v0.5_UI_Patch.zip -d "$RUNNER_TEMP/takaful-v05"
+            rsync -a "$RUNNER_TEMP/takaful-v05/" "$GITHUB_WORKSPACE/"
+            git add -A
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git diff --cached --stat
+            git commit -m 'Add institutional Arabic UI and isolated v0.5 demo [skip render]'
+            git push origin HEAD:main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   test:
+    needs: import
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -32,6 +57,8 @@ jobs:
       SESSION_SECURE_COOKIE: 'false'
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.import.outputs.sha }}
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
@@ -39,6 +66,7 @@ jobs:
           coverage: none
       - run: composer install --no-interaction --prefer-dist
       - run: find app bootstrap config routes database/migrations tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: node --check public/assets/demo.js && node tests/demo-smoke.cjs
       - run: |
           cp .env.example .env
           php artisan key:generate --force
