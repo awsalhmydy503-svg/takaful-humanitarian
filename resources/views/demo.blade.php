@@ -45,6 +45,11 @@
 <button type="button" class="demo-role-button" data-demo-role="reviewer" aria-pressed="false"><span class="demo-role-symbol" aria-hidden="true">✓</span> التحقق والمراجعة</button>
 <button type="button" class="demo-role-button" data-demo-role="partner" aria-pressed="false"><span class="demo-role-symbol" aria-hidden="true">◇</span> الجهة الشريكة</button>
 </div></section>
+<section class="executive-workspace" aria-label="معلومات مساحة العمل">
+<div class="executive-workspace-ornament" aria-hidden="true">✧</div>
+<div class="executive-workspace-copy"><div class="executive-eyebrow"><span class="executive-line"></span> تكافل | مركز العمليات الإنسانية</div><h1 id="executive-title">إدارة النظام</h1><p id="executive-description">متابعة شاملة للمستفيدين والتدخلات والحوكمة من مساحة عمل موحدة.</p></div>
+<div class="executive-workspace-side"><span class="executive-workspace-kicker">مساحة العمل الحالية</span><strong id="executive-role">إدارة النظام</strong><span class="executive-workspace-status"><i aria-hidden="true"></i> بيئة عرض تجريبية</span></div>
+</section>
 <div id="screen" aria-live="polite"></div>
 <footer>تكافل | المنظومة المؤسسية للتنسيق الإنساني الموحد · جميع البيانات المعروضة في هذه الصفحة افتراضية</footer>
 </main></div></div>
