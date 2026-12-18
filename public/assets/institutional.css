@@ -183,3 +183,34 @@ label{font-size:12px}.muted,.section-note{font-size:12px}
  .demo-role-panel{padding:8px;margin-bottom:10px}
  .demo-role-button{min-height:38px!important}
 }
+
+/* v0.7 polished navigational system: visible destinations, readable Arabic, consistent actions */
+.workspace-shortcuts{display:flex;align-items:center;gap:7px;overflow-x:auto;max-width:100%;scrollbar-width:thin;scrollbar-color:#cbd8d9 transparent;padding:2px 0 11px;margin:0 0 14px;scroll-snap-type:x proximity}
+.workspace-shortcut{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:37px;padding:7px 12px;border-radius:10px;border:1px solid #dce5e5;background:#fff;color:#49636c;font-size:11px;font-weight:800;white-space:nowrap;scroll-snap-align:start;transition:background .15s,color .15s,border-color .15s;box-shadow:0 2px 7px #0b33400a}
+.workspace-shortcut .icon{width:15px;height:15px;flex:none}
+.workspace-shortcut:hover{background:#eff8f5;border-color:#8dbdb4;color:#0c665f;text-decoration:none}
+.workspace-shortcut.is-current{color:#fff;background:linear-gradient(125deg,#0c665f,#0c4751);border-color:#0c665f;box-shadow:0 5px 12px #0b585326}
+.workspace-shortcut.is-current:hover{color:#fff;background:#0b5954}
+#screen .pagehead{margin-top:3px}
+#screen .pagehead h1{font-weight:800;letter-spacing:0}
+#screen .table-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+#screen .section-heading{display:inline-flex;align-items:center;gap:9px;margin:0;font-weight:800;color:#173f4d}
+#screen .section-heading .icon{width:19px;height:19px;color:#0b8075}
+#screen .panel .section-heading:before{display:none}
+#screen .tablewrap{border-radius:12px}
+#screen .tablewrap table{font-variant-numeric:tabular-nums}
+#screen .tablewrap th{font-size:12px}
+#screen .tablewrap td{font-size:12px}
+#screen .empty-state{text-align:center;padding:30px;color:#637d84;background:#f9fbfa}
+#screen .stat{border-right:3px solid #c9a363}
+#screen .stat .n{font-size:clamp(25px,2.4vw,32px)}
+#screen .stat .k{font-size:12px}
+#screen .actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#screen .actions button .icon{width:17px;height:17px}
+#screen .panel:focus-within{border-color:#c6dbd7}
+#screen .section-note{font-size:11px;line-height:1.9}
+#screen label{font-size:12px}
+#screen input,#screen select,#screen textarea{font-size:13px}
+@media(min-width:761px){.workspace-shortcuts{position:sticky;top:-14px;z-index:5;padding-top:8px;padding-bottom:9px;background:linear-gradient(#f3f6f7 88%,#f3f6f7d9)}}
+@media(max-width:760px){.workspace-shortcuts{margin-bottom:12px}.workspace-shortcut{min-height:37px;padding:7px 10px}}
+@media print{.workspace-shortcuts{display:none!important}}
