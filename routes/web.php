@@ -1,0 +1,55 @@
+<?php
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\{AuthController,RegistryController,CoordinationController,TargetingController,ReportController,DuplicateController,FieldController,CoverageController};
+Route::middleware('guest')->group(function(){
+ Route::get('/login',[AuthController::class,'show'])->name('login');
+ Route::post('/login',[AuthController::class,'login'])->name('login.submit');
+});
+Route::middleware(['auth','role:admin,coordinator,registrar,reviewer,partner'])->group(function(){
+ Route::post('/logout',[AuthController::class,'logout'])->name('logout');
+ Route::get('/',[RegistryController::class,'dashboard'])->name('dashboard');
+ Route::middleware('role:admin,coordinator,registrar,reviewer')->group(function(){
+  Route::get('/households',[RegistryController::class,'index'])->name('households.index');
+  Route::get('/households/{id}',[RegistryController::class,'show'])->whereNumber('id')->name('households.show');
+  Route::post('/households/{id}/review',[RegistryController::class,'review'])->whereNumber('id')->name('households.review');
+ });
+ Route::get('/duplicates',[DuplicateController::class,'index'])->middleware('role:admin,registrar,reviewer')->name('duplicates.index');
+ Route::post('/duplicates',[DuplicateController::class,'check'])->middleware(['role:admin,registrar,reviewer','throttle:30,1'])->name('duplicates.check');
+ Route::get('/field',[FieldController::class,'index'])->middleware('role:admin,coordinator,registrar,reviewer')->name('field.index');
+ Route::get('/field/{id}',[FieldController::class,'show'])->whereNumber('id')->middleware('role:admin,coordinator,registrar,reviewer')->name('field.show');
+ Route::get('/coverage',[CoverageController::class,'index'])->middleware('role:admin,coordinator,reviewer')->name('coverage.index');
+ Route::post('/coverage',[CoverageController::class,'store'])->middleware('role:admin,coordinator')->name('coverage.store');
+ Route::middleware('role:admin,registrar')->group(function(){
+  Route::post('/field/sites',[FieldController::class,'createSite'])->name('field.site');
+  Route::post('/field/assessments',[FieldController::class,'assess'])->name('field.assess');
+  Route::post('/households/{id}/fsl',[FieldController::class,'fsl'])->whereNumber('id')->name('households.fsl');
+  Route::get('/register-household',[RegistryController::class,'create'])->name('households.create');
+  Route::post('/households',[RegistryController::class,'store'])->name('households.store');
+  Route::post('/households/{id}/persons',[RegistryController::class,'addPerson'])->whereNumber('id')->name('households.person');
+  Route::post('/households/{id}/movements',[RegistryController::class,'movement'])->whereNumber('id')->name('households.movement');
+  Route::post('/households/{id}/needs',[RegistryController::class,'need'])->whereNumber('id')->name('households.need');
+ });
+ Route::post('/households/{id}/verify',[RegistryController::class,'verify'])->middleware('role:admin,reviewer')->whereNumber('id')->name('households.verify');
+ Route::middleware('role:admin,coordinator')->group(function(){
+  Route::get('/settings',[CoordinationController::class,'settings'])->name('settings');
+  Route::post('/organizations',[CoordinationController::class,'organization'])->name('organizations.store');
+  Route::post('/projects',[CoordinationController::class,'project'])->name('projects.store');
+  Route::post('/referrals',[CoordinationController::class,'reserve'])->name('referrals.reserve');
+  Route::post('/referrals/bulk',[CoordinationController::class,'bulk'])->name('referrals.bulk');
+  Route::post('/referrals/{id}/cancel',[CoordinationController::class,'cancel'])->whereNumber('id')->name('referrals.cancel');
+  Route::get('/governance',[CoordinationController::class,'governance'])->name('governance');
+  Route::post('/reviews/{id}/resolve',[CoordinationController::class,'resolve'])->whereNumber('id')->name('reviews.resolve');
+ });
+ Route::middleware('role:admin')->group(function(){
+  Route::post('/policies',[CoordinationController::class,'createType'])->name('policies.create');
+  Route::post('/policies/{id}',[CoordinationController::class,'policy'])->whereNumber('id')->name('policies.update');
+  Route::post('/users',[CoordinationController::class,'user'])->name('users.store');
+  Route::post('/users/{id}/toggle',[CoordinationController::class,'toggleUser'])->whereNumber('id')->name('users.toggle');
+ });
+ Route::get('/referrals',[CoordinationController::class,'referrals'])->middleware('role:admin,coordinator,partner,reviewer')->name('referrals.index');
+ Route::get('/reports',[ReportController::class,'index'])->middleware('role:admin,coordinator,reviewer')->name('reports.index');
+ Route::get('/reports/export',[ReportController::class,'export'])->middleware('role:admin,coordinator')->name('reports.export');
+ Route::get('/targeting',[TargetingController::class,'index'])->middleware('role:admin,coordinator,reviewer')->name('targeting.index');
+ Route::post('/targeting/reserve',[TargetingController::class,'reserve'])->middleware('role:admin,coordinator')->name('targeting.reserve');
+ Route::post('/referrals/{id}/deliver',[CoordinationController::class,'deliver'])->middleware('role:admin,coordinator,partner')->whereNumber('id')->name('referrals.deliver');
+});

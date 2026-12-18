@@ -1,0 +1,12 @@
+@extends('layout')
+@section('title','الإحالات والتوزيعات')
+@section('content')
+<div class="pagehead"><div><h1>الإحالات والتوزيعات</h1><div class="muted">متابعة تنفيذ المساعدات وفترات الأهلية</div></div></div>
+<div class="panel"><form method="get" class="fields"><label>الحالة<select name="status"><option value="">الكل</option>@foreach(['reserved'=>'محجوز','delivered'=>'منفذ','cancelled'=>'ملغى','expired'=>'منتهي'] as $k=>$v)<option value="{{$k}}" @selected(request('status')===$k)>{{$v}}</option>@endforeach</select></label>@if(!$partner)<label>الجهة<select name="organization_id"><option value="">الكل</option>@foreach($orgs as $o)<option value="{{$o->id}}" @selected(request('organization_id')==$o->id)>{{$o->name}}</option>@endforeach</select></label>@endif<div><button>تصفية</button></div></form></div>
+<div class="panel"><h2>سجل الإحالات</h2><div class="tablewrap"><table><thead><tr><th>المستفيد</th><th>الجهة / المشروع</th><th>التدخل</th><th>الحالة</th><th>الاستفادة في</th><th>نهاية الفترة</th><th>التنفيذ</th></tr></thead><tbody>
+@forelse($events as $e)@php($expired=$e->status==='reserved' && $e->eligible_on<=$today)<tr><td>{{$e->person_code??$e->household_code}}<div class="muted">{{$e->current_district}}</div>@if(!$partner)<a href="{{route('households.show',$e->household_id)}}">الملف</a>@endif</td><td>{{$e->organization}}<div class="muted">{{$e->project}}</div></td><td>{{$e->intervention}}</td><td><span class="badge {{$e->status==='delivered'?'good':($e->status==='reserved'&&!$expired?'warn':'bad')}}">{{$expired?'انتهى الحجز':['reserved'=>'محجوز','delivered'=>'منفذ','cancelled'=>'ملغى','expired'=>'منتهي'][$e->status]}}</span></td><td>{{$e->delivered_on??'—'}}</td><td>{{$e->eligible_on}}</td><td>
+@if($e->status==='reserved'&&!$expired&&in_array(auth()->user()->role,['admin','coordinator','partner']))<form method="post" action="{{route('referrals.deliver',$e->id)}}">@csrf<button>توثيق التسليم</button></form>@endif
+@if($e->status==='reserved'&&in_array(auth()->user()->role,['admin','coordinator']))<form method="post" action="{{route('referrals.cancel',$e->id)}}" class="tiny-form">@csrf<input name="reason" placeholder="سبب الإلغاء" required maxlength="200"><button class="danger">إلغاء</button></form>@endif
+@if($e->ref_no)<span class="muted">{{$e->ref_no}}</span>@endif</td></tr>@empty<tr><td colspan="7">لا توجد إحالات مطابقة.</td></tr>@endforelse
+</tbody></table></div>{{$events->links('pagination::simple-bootstrap-4')}}</div>
+@endsection
