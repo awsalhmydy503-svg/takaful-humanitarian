@@ -44,3 +44,52 @@ footer{margin-top:25px;padding-top:18px;border-top:1px solid #e0e9eb;color:#7189
 .demo-role-panel{border-top:3px solid #d3ad6d}
 @media(max-width:760px){.side .nav a:hover{transform:none}.tablewrap{max-width:100%}.pagehead h1{font-size:23px}.top{backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.nav a,.panel,.stat,button,.btn,input,select,textarea{transition:none!important}}
+
+/* TAKAFUL SIGNATURE — restrained Arabic geometry, gold detailing, executive surfaces */
+:root{--nav:#0b2839;--nav2:#123f50;--accent:#087d75;--gold:#c9a361;--gold-soft:#f5ead6;--bg:#f3f6f7;--ink:#183847;--line:#dce5e7;--radius:17px;--shadow:0 8px 28px rgba(12,44,57,.07)}
+body{background-image:radial-gradient(circle at 85% 3%,rgba(205,173,109,.07),transparent 32%),radial-gradient(circle at 10% 85%,rgba(8,125,117,.045),transparent 28%)}
+.side{position:sticky;isolation:isolate;background:linear-gradient(160deg,#092535,#123e4d 72%,#0c333f)}
+.side:before{content:"";position:absolute;inset:0 0 auto;height:235px;pointer-events:none;z-index:-1;opacity:.18;background:repeating-linear-gradient(45deg,transparent 0 27px,rgba(231,198,133,.26) 28px,transparent 29px 56px),repeating-linear-gradient(-45deg,transparent 0 27px,rgba(231,198,133,.18) 28px,transparent 29px 56px);mask-image:linear-gradient(#000,transparent)}
+.brand{position:relative;padding-bottom:28px}.brand:after{content:"";position:absolute;bottom:12px;right:8px;left:8px;height:1px;background:linear-gradient(90deg,transparent,#d3af72aa,transparent)}
+.brand-mark{background:linear-gradient(145deg,#0b897c,#07574f);border-radius:14px;box-shadow:0 0 0 3px rgba(208,174,112,.13),0 8px 20px #031c2866}
+.brand small{color:#bdd3d6}.nav-label{color:#d3b782;font-weight:800;letter-spacing:.1px}
+.nav a{border-radius:11px;min-height:43px}.nav a.active{background:linear-gradient(110deg,#0b8077,#08665f);box-shadow:inset 0 0 0 1px #ffffff17,0 7px 15px #031b2745}
+.nav a.active:before{background:linear-gradient(#f6dca4,#b98b43);width:4px;right:-7px}
+.side-foot{border-top:1px solid #c7a56d55}
+.top{border-bottom:1px solid #e2e8e8;box-shadow:0 4px 24px #0c30430b}
+.avatar{border:1px solid #b9ded5;box-shadow:inset 0 0 0 2px #fff;background:linear-gradient(135deg,#e8f5ef,#dcece9);border-radius:13px}
+.pagehead{position:relative;padding-bottom:14px;border-bottom:1px solid #e0e9e9}
+.pagehead:after{content:"";position:absolute;right:0;bottom:-1px;width:72px;height:3px;background:linear-gradient(90deg,#bd944d,#e6c995);border-radius:10px}
+.pagehead h1{color:#123848;font-weight:800}
+.hero{background:linear-gradient(112deg,#0b2c40 0%,#0e5057 70%,#0a736a 100%);border:1px solid #d3b16d55;box-shadow:0 16px 35px #123a4a25;border-radius:20px;padding:31px}
+.hero:before{width:220px;height:220px;left:-40px;top:-75px;border-radius:34px;transform:rotate(45deg);box-shadow:0 0 0 20px #ffffff07,0 0 0 43px #d9b8770d}
+.hero:after{width:155px;height:155px;left:16px;top:-40px;border-color:#dcb97666;border-radius:25px;transform:rotate(45deg)}
+.hero h2{font-size:clamp(22px,2.1vw,29px);font-weight:800;letter-spacing:-.35px}
+.hero .btn.secondary{background:#fff9ee;color:#173f47;border-color:#e5c994}
+.panel,.stat{border:1px solid #dfe8e9;border-radius:17px;box-shadow:0 6px 22px #123b490b}
+.panel{position:relative}.panel h2{display:flex;align-items:center;gap:10px}
+.panel h2:before{content:"";display:inline-block;flex:none;width:4px;height:19px;border-radius:5px;background:linear-gradient(#d6b06d,#ab7c3e)}
+.stat{border-top:1px solid #dce6e7;border-right:3px solid #cba665;background:linear-gradient(150deg,#fff,#fcfdfd)}
+.stat .stat-icon{background:linear-gradient(135deg,#eaf6f1,#d8ede8);border:1px solid #d1e6e0;color:#08786e;border-radius:12px}
+.stat .n{color:#103a4a;font-size:clamp(25px,2.6vw,34px);font-weight:800}
+.stat .k{color:#5b7580}
+.tablewrap{border:1px solid #dce7e8;border-radius:14px;box-shadow:0 4px 18px #123b4908}
+.tablewrap thead th{background:#eaf2f2;border-bottom:2px solid #d6b577;color:#264b57;font-weight:800}
+.tablewrap tbody tr:nth-child(even){background:#fbfcfc}.tablewrap tbody tr:hover{background:#eaf6f3}
+.tablewrap td{padding-top:14px;padding-bottom:14px}
+button,.btn{border-radius:11px;font-weight:800;box-shadow:0 5px 13px #0c6d6421}
+button:not(.secondary):not(.danger):not(.reset):hover,.btn:not(.secondary):not(.danger):hover{background:#075d58}
+.btn.secondary,button.secondary{border-color:#d2dfdf;box-shadow:0 2px 7px #143b460a}
+.btn.danger,button.danger{background:#a23e4c}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border-radius:11px;border-color:#d2dfe2;background:#fefefe;min-height:45px}
+input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{border-color:#0e8a7b;outline:2px solid #b5ded6}
+.badge{border:1px solid #ffffff80;box-shadow:inset 0 0 0 1px #ffffff30}
+.demo-banner{border-right:4px solid #c49d5e;border-radius:12px}
+.demo-role-panel{background:linear-gradient(135deg,#fff,#f6faf9);box-shadow:0 10px 30px #103c490e;border-top:3px solid #cda86a}
+.demo-role-button{border-radius:12px!important;box-shadow:0 3px 10px #133b4809!important}
+.demo-role-button[aria-pressed=true]{background:linear-gradient(125deg,#0b625e,#104251)!important;border-color:#0b625e!important;box-shadow:0 7px 18px #0a5b5538!important}
+.demo-modal{border:1px solid #e5d1aa;box-shadow:0 30px 90px #0b263b4f}
+.login-intro{background:linear-gradient(145deg,#0b283b,#0c645f);border-left:4px solid #caa468}
+.login-form .panel{border-top:4px solid #cda86a}
+@media(max-width:760px){.side:before{height:100px}.hero{padding:21px}.pagehead{padding-bottom:12px}.stat .n{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.panel,.stat,.nav a,.btn,button{transition:none!important}}
