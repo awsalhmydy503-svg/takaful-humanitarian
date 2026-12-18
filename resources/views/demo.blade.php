@@ -37,7 +37,7 @@
 <main class="main">
 <div class="demo-banner"><span aria-hidden="true">ⓘ</span><div><b>بيئة تجريبية آمنة.</b> جميع السجلات افتراضية؛ التغييرات مؤقتة في هذه الجلسة فقط. لا تدخل بيانات شخصية حقيقية.</div><button class="reset" data-action="reset">إعادة البيانات التجريبية</button></div>
 <section class="demo-role-panel" aria-labelledby="demo-role-title">
-<div class="demo-role-heading"><div><h2 id="demo-role-title">استعرض النظام حسب صفة المستخدم</h2><p>اختر أي صفة للتنقل فورًا بين شاشاتها وصلاحياتها التجريبية.</p></div><span class="demo-only-label">تجربة آمنة · بيانات افتراضية</span></div>
+<div class="demo-role-heading"><div><h2 id="demo-role-title">بوابة استعراض الصلاحيات والأدوار</h2><p>واجهة تفاعلية موحّدة لاستكشاف مهام كل جهة؛ اختر الصفة وستُعرض شاشاتها فورًا.</p></div><span class="demo-only-label">تجربة آمنة · بيانات افتراضية</span></div>
 <div class="demo-role-grid" role="group" aria-label="اختيار الصفة التجريبية">
 <button type="button" class="demo-role-button" data-demo-role="admin" aria-pressed="true"><span class="demo-role-symbol" aria-hidden="true">◈</span> إدارة النظام</button>
 <button type="button" class="demo-role-button" data-demo-role="coordinator" aria-pressed="false"><span class="demo-role-symbol" aria-hidden="true">⇄</span> التنسيق والإحالة</button>
@@ -46,7 +46,7 @@
 <button type="button" class="demo-role-button" data-demo-role="partner" aria-pressed="false"><span class="demo-role-symbol" aria-hidden="true">◇</span> الجهة الشريكة</button>
 </div></section>
 <div id="screen" aria-live="polite"></div>
-<footer>تكافل · التنسيق الإنساني الموحد · بيانات تجريبية غير مرتبطة بالسجل الفعلي</footer>
+<footer>تكافل | المنظومة المؤسسية للتنسيق الإنساني الموحد · جميع البيانات المعروضة في هذه الصفحة افتراضية</footer>
 </main></div></div>
 <dialog id="demo-dialog" class="demo-modal"></dialog>
 <div id="demo-toast" class="demo-toast" role="status"></div>
